@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any two commutative rings $R_1$ and $R_2$, Alvir conjectured that\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
+      "id": "ring-domain-and-biconditional",
+      "lean_fragment": "/-- Alvir's Conjecture 11 for arbitrary commutative rings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) (S : Type v) [CommRing R] [CommRing S],\n    Nonempty (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph R ≃g\n      D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph S) ↔\n      Nonempty (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph R ≃g\n        D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph S) ∧\n        Cardinal.lift.{v} (Cardinal.mk\n          ((D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors R)ᶜ : Set R)) =\n        Cardinal.lift.{u} (Cardinal.mk\n          ((D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors S)ᶜ : Set S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary graph $\\Gamma(R)$ has vertex set $Z(R)\\setminus\\{0\\}$, with distinct vertices $x,y$ adjacent exactly when $xy=0$.",
+      "id": "ordinary-graph",
+      "lean_fragment": "/-- An actual nonzero zero-divisor, with a nonzero annihilating witness. -/\nabbrev D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex (R : Type u) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\n/-- Two distinct actual zero-divisors are adjacent exactly when their product vanishes. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph (R : Type u) [CommRing R] :\n    SimpleGraph (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R) where\n  Adj x y := x ≠ y ∧ x.val * y.val = 0\n  symm := ⟨by\n    intro x y h\n    exact ⟨h.1.symm, by simpa only [mul_comm] using h.2⟩⟩\n  loopless := ⟨fun x h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The compressed graph $\\Gamma_C(R)$ has vertices the classes of these nonzero zero-divisors under equality of annihilators, where $\\operatorname{ann}(x)=\\{r\\in R : xr=0\\}$. Distinct classes are adjacent exactly when their representatives multiply to zero, a condition independent of representative choice. Both graphs are simple.",
+      "id": "compressed-graph",
+      "lean_fragment": "def D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator\n    {R : Type u} [CommRing R] (x : R) : Set R :=\n  {y | x * y = 0}\n\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilatorSetoid\n    (R : Type u) [CommRing R] :\n    Setoid (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R) where\n  r x y :=\n    D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y.val\n  iseqv := ⟨fun x => rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩\n\n/-- The vertices of the compressed graph are classes under equality of annihilators. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes\n    (R : Type u) [CommRing R] :=\n  Quotient (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilatorSetoid R)\n\ntheorem D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.mul_zero_congr\n    {R : Type u} [CommRing R]\n    {x x' y y' : D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R}\n    (hx : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x'.val)\n    (hy : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y'.val) :\n    (x.val * y.val = 0) = (x'.val * y'.val = 0) := by\n  calc\n    (x.val * y.val = 0) = (x'.val * y.val = 0) :=\n      congrArg (fun s : Set R => y.val ∈ s) hx\n    (x'.val * y.val = 0) = (y.val * x'.val = 0) := by rw [mul_comm]\n    (y.val * x'.val = 0) = (y'.val * x'.val = 0) :=\n      congrArg (fun s : Set R => x'.val ∈ s) hy\n    (y'.val * x'.val = 0) = (x'.val * y'.val = 0) := by rw [mul_comm]\n\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero\n    {R : Type u} [CommRing R]\n    (a b : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes R) : Prop :=\n  Quotient.liftOn₂ a b (fun x y => x.val * y.val = 0)\n    (fun x x' y y' hx hy =>\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.mul_zero_congr hx hy)\n\n/-- Two distinct classes are adjacent exactly when their representatives multiply to zero. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph\n    (R : Type u) [CommRing R] :\n    SimpleGraph (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes R) where\n  Adj a b := a ≠ b ∧\n    D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero a b\n  symm := ⟨by\n    intro a b h\n    constructor\n    · exact h.1.symm\n    · induction a using Quotient.inductionOn\n      induction b using Quotient.inductionOn\n      simpa only [D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero,\n        Quotient.liftOn₂_mk, mul_comm] using h.2⟩\n  loopless := ⟨fun a h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a commutative ring $R$, let $Z(R)=\\{x\\in R : \\exists y\\in R,\\ y\\ne 0,\\ xy=0\\}$. The ordinary graph $\\Gamma(R)$ has vertex set $Z(R)\\setminus\\{0\\}$, with distinct vertices $x,y$ adjacent exactly when $xy=0$. The compressed graph $\\Gamma_C(R)$ has vertices the classes of these nonzero zero-divisors under equality of annihilators, where $\\operatorname{ann}(x)=\\{r\\in R : xr=0\\}$. Distinct classes are adjacent exactly when their representatives multiply to zero, a condition independent of representative choice. Both graphs are simple. The cardinalities are those of the complements of the full sets $Z(R_i)$ in $R_i$. The rings have identity, and the quantifier allows infinite rings.",
+      "id": "regular-element-cardinality",
+      "lean_fragment": "/-- The full zero-divisor set used in the cardinality condition. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors\n    (R : Type u) [CommRing R] : Set R :=\n  {x | ∃ y : R, y ≠ 0 ∧ x * y = 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean statement gives both graph definitions and the cardinality comparison for arbitrary commutative rings. The cited products each have one compressed edge and twelve elements outside the zero-divisor set. Their ordinary graphs have eight and thirteen vertices. Fields with two and three elements refute the other direction because their graphs are empty and their complement sizes differ.",
+      "credit": "Rachael Alvir proposed the conjecture in Zero-Divisor Graphs of Quotient Rings. The cited Trureturing development refutes it using two products of prime fields. Priority for that counterexample remains unverified.",
+      "motivation": "The ordinary graph records individual zero-divisors, while the compressed graph groups elements with the same annihilator. Alvir asked whether the compressed graph and the cardinality of the zero-divisor complement together determine when ordinary graphs are isomorphic, and whether ordinary graph isomorphism forces both conditions.",
+      "statement": "For any two commutative rings $R_1$ and $R_2$, Alvir conjectured that\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
+      "title": "Alvir’s Conjecture 11 on zero-divisor graph isomorphism"
+    },
+    "zh": {
+      "contribution": "已登记的 Lean 陈述明确给出了任意交换环的两种图及其基数比较。所引的两个直积的压缩图各有一条边，零因子集补集各有十二个元素，而普通图分别有八个和十三个顶点。分别含有两个和三个元素的域否定了另一个方向，因为它们的图都是空图，但补集的基数不同。",
+      "credit": "雷切尔·阿尔维尔在《商环的零因子图》中提出这一猜想。所引的 Trureturing 形式化工作用两个素域直积给出了反例。最早给出这一反例的人尚未核实。",
+      "motivation": "普通零因子图逐一记录零因子，压缩零因子图则把零化子相同的元素归为一类。阿尔维尔问，压缩图连同零因子集补集的基数，是否足以判定普通图同构，以及普通图同构是否必然推出这两个条件。",
+      "statement": "阿尔维尔猜想，对任意两个交换环 $R_1$ 和 $R_2$，都有\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
+      "title": "阿尔维尔关于零因子图同构的猜想 11"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-204334-488C-AlvirZeroDivisorGraphIsomorphismConjecture",
+  "review_scope": {
+    "boundary_cases": "Both graphs are empty for fields, integral domains and the one-element ring. Zero belongs to the full zero-divisor set in every nontrivial ring and is excluded from the ordinary graph. In the one-element ring there is no nonzero witness, so the complement is a singleton. Both graph definitions exclude loops even in the presence of square-zero elements. Infinite complement cardinalities are included.",
+    "correspondence": {
+      "conclusion": "Ordinary graph isomorphism is equivalent to the conjunction of compressed graph isomorphism and equality of the two full zero-divisor complement cardinalities.",
+      "correspondence": "Nonempty of a graph isomorphism type expresses existence of an adjacency-preserving and adjacency-reflecting bijection. Cardinal.mk counts the complement subtype, and the reciprocal lifts place both cardinalities in the common maximum universe.",
+      "definitions": "The ordinary vertices are individual nonzero elements that annihilate some nonzero element. The compressed vertices are their classes under equality of annihilator sets. Adjacency requires distinct vertices and a vanishing product, evaluated on representatives for the compressed graph.",
+      "hypotheses": "The two CommRing instances are the only ring hypotheses. Finite and infinite carriers, the one-element ring, fields, integral domains and rings with zero divisors are all in scope.",
+      "reviewer": "site-review-0qcdBuF7_HiIKmvrQ3eQRNqtqAEAlXD5N_HcTMi46jg",
+      "scope": "This audits Lean4Human 488C revision 1. The pinned manuscript supplies the correspondence excerpts. The stored Simplified Chinese carries the same statement, assumptions and reference roles as the stored English. The formalization uses the introductory simple-graph definitions. The Trureturing citation provides a refutation.",
+      "source_statement": "Rachael Alvir, Zero-Divisor Graphs of Quotient Rings, arXiv:1508.02432v1, Section 4, page 7, Conjecture 11. The abstract and Section 1 on page 1 give the graph conventions. Lemma 2 on page 2 makes the nonzero annihilating witness explicit for quotient rings, including the quotient by the zero ideal."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the two graphs, the full zero-divisor set and the proposition. Alvir supplies the original statement. Anderson and Livingston and Spiroff and Wickham supply background. At the pinned Trureturing commit, claim has the same content, smallResult gives the finite reverse counterexample, and result transports it to arbitrary carrier universes. The original and refutation sources are https://arxiv.org/pdf/1508.02432v1#page=7 and https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/AlvirConjectureEleven.lean.",
+    "domains": "All pairs of commutative rings with identity in independently chosen carrier universes u and v. The graph isomorphisms can compare vertex types across those universes. The range includes arbitrary cardinalities and does not require nontriviality, finiteness, a quotient presentation or unique factorization.",
+    "nonvacuity": "Taking the same ring twice gives identity graph isomorphisms and cardinal reflexivity. Fields of sizes two and three fail the forward direction. The pinned products satisfy both right-hand conditions and have different ordinary vertex counts.",
+    "preparer": "site-publication-20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+    "reviewer": "site-review-0qcdBuF7_HiIKmvrQ3eQRNqtqAEAlXD5N_HcTMi46jg",
+    "source_sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
+    "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rachael Alvir"
+    ],
+    "locator": "arXiv:1508.02432v1, §4, p. 7, Conjecture 11",
+    "path": "README.md",
+    "prior_credit": "Rachael Alvir proposed the biconditional. The pinned Trureturing development gives the refutation by products of two prime fields. Priority for that counterexample remains unverified.",
+    "revision": "20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+    "sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434"
+  },
+  "source_digest": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
+  "sources": {
+    "README.md": {
+      "sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\n/-- An actual nonzero zero-divisor, with a nonzero annihilating witness. -/\nabbrev D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex (R : Type u) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\n/-- Two distinct actual zero-divisors are adjacent exactly when their product vanishes. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph (R : Type u) [CommRing R] :\n    SimpleGraph (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R) where\n  Adj x y := x ≠ y ∧ x.val * y.val = 0\n  symm := ⟨by\n    intro x y h\n    exact ⟨h.1.symm, by simpa only [mul_comm] using h.2⟩⟩\n  loopless := ⟨fun x h => h.1 rfl⟩\n\n/-- The full zero-divisor set used in the cardinality condition. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors\n    (R : Type u) [CommRing R] : Set R :=\n  {x | ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator\n    {R : Type u} [CommRing R] (x : R) : Set R :=\n  {y | x * y = 0}\n\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilatorSetoid\n    (R : Type u) [CommRing R] :\n    Setoid (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R) where\n  r x y :=\n    D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y.val\n  iseqv := ⟨fun x => rfl, fun h => h.symm, fun h₁ h₂ => h₁.trans h₂⟩\n\n/-- The vertices of the compressed graph are classes under equality of annihilators. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes\n    (R : Type u) [CommRing R] :=\n  Quotient (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilatorSetoid R)\n\ntheorem D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.mul_zero_congr\n    {R : Type u} [CommRing R]\n    {x x' y y' : D5.S3.Combinatorics.Graph.ZeroDivisor.Support.Vertex R}\n    (hx : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator x'.val)\n    (hy : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y.val =\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.annihilator y'.val) :\n    (x.val * y.val = 0) = (x'.val * y'.val = 0) := by\n  calc\n    (x.val * y.val = 0) = (x'.val * y.val = 0) :=\n      congrArg (fun s : Set R => y.val ∈ s) hx\n    (x'.val * y.val = 0) = (y.val * x'.val = 0) := by rw [mul_comm]\n    (y.val * x'.val = 0) = (y'.val * x'.val = 0) :=\n      congrArg (fun s : Set R => x'.val ∈ s) hy\n    (y'.val * x'.val = 0) = (x'.val * y'.val = 0) := by rw [mul_comm]\n\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero\n    {R : Type u} [CommRing R]\n    (a b : D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes R) : Prop :=\n  Quotient.liftOn₂ a b (fun x y => x.val * y.val = 0)\n    (fun x x' y y' hx hy =>\n      D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.mul_zero_congr hx hy)\n\n/-- Two distinct classes are adjacent exactly when their representatives multiply to zero. -/\ndef D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph\n    (R : Type u) [CommRing R] :\n    SimpleGraph (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.Classes R) where\n  Adj a b := a ≠ b ∧\n    D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero a b\n  symm := ⟨by\n    intro a b h\n    constructor\n    · exact h.1.symm\n    · induction a using Quotient.inductionOn\n      induction b using Quotient.inductionOn\n      simpa only [D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.classMulZero,\n        Quotient.liftOn₂_mk, mul_comm] using h.2⟩\n  loopless := ⟨fun a h => h.1 rfl⟩\n\n/-- Alvir's Conjecture 11 for arbitrary commutative rings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) (S : Type v) [CommRing R] [CommRing S],\n    Nonempty (D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph R ≃g\n      D5.S3.Combinatorics.Graph.ZeroDivisor.Support.graph S) ↔\n      Nonempty (D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph R ≃g\n        D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.compressedGraph S) ∧\n        Cardinal.lift.{v} (Cardinal.mk\n          ((D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors R)ᶜ : Set R)) =\n        Cardinal.lift.{u} (Cardinal.mk\n          ((D5.S3.Combinatorics.Graph.ZeroDivisor.AlvirConjectureEleven.zeroDivisors S)ᶜ : Set S))\n",
+    "state": "preparing",
+    "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803"
+  },
+  "target_id": "proposition"
+}
