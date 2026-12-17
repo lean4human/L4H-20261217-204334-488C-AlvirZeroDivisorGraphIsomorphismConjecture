@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-204334-488C-AlvirZeroDivisorGraphIsomorphismConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803",
+      "source": {
+        "revision": "20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+        "path": "README.md",
+        "sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
+        "authors": [
+          "Rachael Alvir"
+        ],
+        "locator": "arXiv:1508.02432v1, §4, p. 7, Conjecture 11",
+        "prior_credit": "Rachael Alvir proposed the biconditional. The pinned Trureturing development gives the refutation by products of two prime fields. Priority for that counterexample remains unverified."
+      },
+      "reading": {
+        "en": {
+          "statement": "For any two commutative rings $R_1$ and $R_2$, Alvir conjectured that\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
+          "title": "Alvir’s Conjecture 11 on zero-divisor graph isomorphism",
+          "value": "Two products of prime fields refute the reverse implication. The compressed graphs both consist of a single edge, and each ring has twelve elements outside the full zero-divisor set. The ordinary zero-divisor graphs have eight and thirteen vertices."
+        },
+        "zh": {
+          "statement": "阿尔维尔猜想，对任意两个交换环 $R_1$ 和 $R_2$，都有\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
+          "title": "阿尔维尔关于零因子图同构的猜想 11",
+          "value": "两个素域直积构成逆向蕴含的反例。两个压缩零因子图都只有一条边，两环中属于完整零因子集补集的元素各有十二个，普通零因子图分别有八个和十三个顶点。"
+        }
+      }
+    }
+  }
 }
