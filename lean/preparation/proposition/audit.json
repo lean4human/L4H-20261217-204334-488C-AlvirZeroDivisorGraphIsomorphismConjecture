@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal rings, different carrier universes, domains and the one-element ring are included. Two empty graphs are isomorphic.",
+      "clause": "ring-domain-and-biconditional",
+      "conclusion": "The forward direction requires both right-hand conditions from ordinary graph isomorphism. The reverse direction requires ordinary graph isomorphism from the two conditions jointly.",
+      "definitions": "Each graph isomorphism assertion is Nonempty of the corresponding graph isomorphism type. The ordinary graph clause is on the left of the equivalence. The right side conjoins compressed graph isomorphism and lifted cardinal equality.",
+      "dependencies": "The declaration uses the frozen graph and full-set definitions and Mathlib's graph isomorphism and cardinal APIs.",
+      "hypotheses": "The source says two commutative rings. Both localized assumptions spell out the unital convention. The carrier may be finite or infinite, with no nontriviality, unique factorization or quotient hypothesis.",
+      "nonvacuity": "Identical rings give true instances. Fields of sizes two and three satisfy the left side while failing cardinal equality. The cited products satisfy both right-hand conditions while failing ordinary isomorphism.",
+      "quantifiers": "The target universally binds R in Type u and S in Type v, then a CommRing structure on each. The two universe parameters are independent.",
+      "scope_and_credit": "The claim is Alvir's Conjecture 11, Section 4, page 7. At the pinned Trureturing commit, smallResult refutes the reverse implication in Type 0 and result transports it via ULift ring equivalences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from the vertices. Nonzero square-zero elements qualify as vertices without self-edges. Fields and the one-element ring have empty ordinary graphs.",
+      "clause": "ordinary-graph",
+      "conclusion": "The left side asks for an isomorphism of ordinary simple graphs on individual nonzero zero-divisors.",
+      "definitions": "Support.Vertex requires a nonzero element with a nonzero annihilating witness. Support.graph makes distinct vertices adjacent exactly when their product is zero. Commutativity supplies symmetry and the distinctness requirement excludes loops.",
+      "dependencies": "The frozen support definitions use Mathlib's SimpleGraph and commutative multiplication. Their semantics match the support definitions imported by the pinned proof.",
+      "hypotheses": "The graph uses only the ring structure. The witness may be the vertex itself when it is square-zero.",
+      "nonvacuity": "Punctured axes in the cited products give complete bipartite graphs with part sizes two and six, and one and twelve, respectively.",
+      "quantifiers": "Each vertex is a ring element with a witness in the same ring. Adjacency tests a pair of vertices.",
+      "scope_and_credit": "Alvir's Section 1 follows the zero-excluding convention of Anderson and Livingston. The frozen English and Chinese descriptions use the same simple-graph convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty ordinary graph gives an empty quotient. Distinct ordinary vertices in the same annihilator class collapse to a single compressed vertex, and the distinct-class requirement excludes its self-edge.",
+      "clause": "compressed-graph",
+      "conclusion": "The first right-hand condition is isomorphism of simple graphs on annihilator classes.",
+      "definitions": "The setoid identifies vertices exactly when their full annihilator sets agree. The congruence proof replaces each representative using annihilator membership and commutativity. Quotient.liftOn₂ descends the zero-product predicate, and adjacency requires distinct classes.",
+      "dependencies": "The frozen definitions use a Lean setoid and quotient, commutative multiplication and Mathlib's SimpleGraph.",
+      "hypotheses": "Representatives are nonzero zero-divisors. Commutativity makes the product criterion symmetric and permits using annihilator equality for either representative.",
+      "nonvacuity": "In a product of two fields, the punctured axes have distinct annihilators and give exactly two classes. Their cross products vanish, so the classes form one edge.",
+      "quantifiers": "The vertices are classes of the same ordinary vertex subtype. The adjacency test applies to pairs of classes.",
+      "scope_and_credit": "Alvir's abstract and Section 1 and Spiroff and Wickham's Definition 1.1 use distinct annihilator classes. Trureturing constructs both compressed isomorphisms to the two-vertex complete graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One witnesses that zero belongs to the full zero-divisor set in every nontrivial ring. The one-element ring has an empty full set and a singleton complement. The same cardinal equality applies to infinite complements.",
+      "clause": "regular-element-cardinality",
+      "conclusion": "The second right-hand condition compares the two actual complement cardinalities. Cardinal.lift with parameter v on the left and u on the right puts both cardinals in the universe at max u v, preserving equality of sizes.",
+      "definitions": "The tested element in zeroDivisors may be zero. The complement comprises elements whose multiplication map has trivial kernel, including regular nonunits such as two in the integers. Cardinal.mk counts that subtype.",
+      "dependencies": "The frozen target uses Set complement and Mathlib's universe-polymorphic Cardinal.mk and Cardinal.lift.",
+      "hypotheses": "The comparison needs only the two ring structures and has no Fintype or Nontrivial requirement.",
+      "nonvacuity": "The cited products each have twelve elements with both coordinates nonzero. The fields of sizes two and three have one and two regular elements, respectively.",
+      "quantifiers": "Membership in the full zero-divisor set asks for a nonzero witness in the same ring. The cardinality comparison counts all members of each complement.",
+      "scope_and_credit": "Alvir's second numbered condition is the cardinal equality. The pinned refutation computes the two cardinalities and transports the equality along complement subtype equivalences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e579b478e0229ea43f4e35eb64ac4efe095d192baffd8e50ce9131d6ca28526b",
+  "repository": "lean4human/L4H-20261217-204334-488C-AlvirZeroDivisorGraphIsomorphismConjecture",
+  "reviewer_operation": "site-review-0qcdBuF7_HiIKmvrQ3eQRNqtqAEAlXD5N_HcTMi46jg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Alvir’s arXiv version one, dated 10 August 2015, states the two-ring biconditional and both right-hand conditions in Section 4, page 7. Section 1 and Lemma 2 account for the two vertex sets, distinct-vertex adjacency and the nonzero annihilating witness. Section 3 discusses both graph conventions and advocates allowing loops. Conjecture 11 gives no further convention, so this audit uses the explicit simple-graph definitions in Section 1, as do the stored languages and the pinned proof. The counterexamples also work with loops allowed because the rings are reduced. Conjectures 12 through 14 are separate claims about quotients of unique factorization domains. Both stored languages agree with the request on title, statement, assumptions and source. The English fields also agree with the frozen manuscript and preview, and the localized references carry the same credit. The commit-pinned README and Lean file match the frozen copies byte for byte. Both embedded Lean file inputs match those bytes, and the SHA-256 matches the review context. The arXiv version record and DOI confirm Alvir’s citation. At the cited Trureturing commit, claim states the same proposition, smallResult refutes the reverse implication in Type 0, and result extends the refutation to every pair of universe levels. Direct enumeration of residues modulo twenty-one and twenty-six confirms one compressed edge and twelve complement elements in each ring, with ordinary vertex counts eight and thirteen. Fields of sizes two and three separately refute the forward implication with empty graphs and complement sizes one and two. Counterexample priority remains unverified. The Lean correspondence and prior proof were checked by source inspection.",
+  "source_digest": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
+  "target_id": "proposition"
+}

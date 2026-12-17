@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803",
-      "source": {
-        "revision": "20464b4bc21e0cb6b35f7916a273e523a2d6407f",
-        "path": "README.md",
-        "sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
-        "authors": [
-          "Rachael Alvir"
-        ],
-        "locator": "arXiv:1508.02432v1, §4, p. 7, Conjecture 11",
-        "prior_credit": "Rachael Alvir proposed the biconditional. The pinned Trureturing development gives the refutation by products of two prime fields. Priority for that counterexample remains unverified."
-      },
       "reading": {
         "en": {
           "statement": "For any two commutative rings $R_1$ and $R_2$, Alvir conjectured that\n$$\n\\Gamma(R_1) \\cong \\Gamma(R_2)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\Gamma_C(R_1) \\cong \\Gamma_C(R_2)\\bigr)\n\\;\\land\\;\n\\bigl(|R_1\\setminus Z(R_1)| = |R_2\\setminus Z(R_2)|\\bigr).\n$$",
@@ -35,7 +23,43 @@
           "title": "阿尔维尔关于零因子图同构的猜想 11",
           "value": "两个素域直积构成逆向蕴含的反例。两个压缩零因子图都只有一条边，两环中属于完整零因子集补集的元素各有十二个，普通零因子图分别有八个和十三个顶点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both graphs are empty for fields, integral domains and the one-element ring. Zero belongs to the full zero-divisor set in every nontrivial ring and is excluded from the ordinary graph. In the one-element ring there is no nonzero witness, so the complement is a singleton. Both graph definitions exclude loops even in the presence of square-zero elements. Infinite complement cardinalities are included.",
+        "correspondence": {
+          "conclusion": "Ordinary graph isomorphism is equivalent to the conjunction of compressed graph isomorphism and equality of the two full zero-divisor complement cardinalities.",
+          "correspondence": "Nonempty of a graph isomorphism type expresses existence of an adjacency-preserving and adjacency-reflecting bijection. Cardinal.mk counts the complement subtype, and the reciprocal lifts place both cardinalities in the common maximum universe.",
+          "definitions": "The ordinary vertices are individual nonzero elements that annihilate some nonzero element. The compressed vertices are their classes under equality of annihilator sets. Adjacency requires distinct vertices and a vanishing product, evaluated on representatives for the compressed graph.",
+          "hypotheses": "The two CommRing instances are the only ring hypotheses. Finite and infinite carriers, the one-element ring, fields, integral domains and rings with zero divisors are all in scope.",
+          "reviewer": "site-review-0qcdBuF7_HiIKmvrQ3eQRNqtqAEAlXD5N_HcTMi46jg",
+          "scope": "This audits Lean4Human 488C revision 1. The pinned manuscript supplies the correspondence excerpts. The stored Simplified Chinese carries the same statement, assumptions and reference roles as the stored English. The formalization uses the introductory simple-graph definitions. The Trureturing citation provides a refutation.",
+          "source_statement": "Rachael Alvir, Zero-Divisor Graphs of Quotient Rings, arXiv:1508.02432v1, Section 4, page 7, Conjecture 11. The abstract and Section 1 on page 1 give the graph conventions. Lemma 2 on page 2 makes the nonzero annihilating witness explicit for quotient rings, including the quotient by the zero ideal."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the two graphs, the full zero-divisor set and the proposition. Alvir supplies the original statement. Anderson and Livingston and Spiroff and Wickham supply background. At the pinned Trureturing commit, claim has the same content, smallResult gives the finite reverse counterexample, and result transports it to arbitrary carrier universes. The original and refutation sources are https://arxiv.org/pdf/1508.02432v1#page=7 and https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/AlvirConjectureEleven.lean.",
+        "domains": "All pairs of commutative rings with identity in independently chosen carrier universes u and v. The graph isomorphisms can compare vertex types across those universes. The range includes arbitrary cardinalities and does not require nontriviality, finiteness, a quotient presentation or unique factorization.",
+        "evidence": {
+          "audit_sha256": "1a7d1322bc6fbeb620ca10d00c1640143fecbb78bb4481ba97cc03a27462f730",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e579b478e0229ea43f4e35eb64ac4efe095d192baffd8e50ce9131d6ca28526b"
+        },
+        "nonvacuity": "Taking the same ring twice gives identity graph isomorphisms and cardinal reflexivity. Fields of sizes two and three fail the forward direction. The pinned products satisfy both right-hand conditions and have different ordinary vertex counts.",
+        "preparer": "site-publication-20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+        "reviewer": "site-review-0qcdBuF7_HiIKmvrQ3eQRNqtqAEAlXD5N_HcTMi46jg",
+        "source_sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434",
+        "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803"
+      },
+      "source": {
+        "authors": [
+          "Rachael Alvir"
+        ],
+        "locator": "arXiv:1508.02432v1, §4, p. 7, Conjecture 11",
+        "path": "README.md",
+        "prior_credit": "Rachael Alvir proposed the biconditional. The pinned Trureturing development gives the refutation by products of two prime fields. Priority for that counterexample remains unverified.",
+        "revision": "20464b4bc21e0cb6b35f7916a273e523a2d6407f",
+        "sha256": "f732753a4572f1e9c256393b3256bed97d41d25d6e370dcbbcbc560275505434"
+      },
+      "state": "ready",
+      "target_digest": "072aa21d52b67a5f30443659f50b8a0dcc597090dcba5086cbae1a851dff0803"
     }
   }
 }
