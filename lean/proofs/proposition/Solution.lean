@@ -251,5 +251,5 @@ private theorem claim_imp_smallClaim (h : wishpool_target_prop.{u,v}) : smallCla
     (and_congr compressed complements).symm)
 
 /-- The Type 0 counterexample refutes the conjecture in every pair of carrier universes. -/
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u,v} :=
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
   smallResult ∘ claim_imp_smallClaim
